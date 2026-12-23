@@ -5599,7 +5599,7 @@ impl KuromameApp {
             i.raw
                 .dropped_files
                 .iter()
-                .filter_map(|file| file.path.clone())
+                .map(|file| file.path().to_path_buf())
                 .collect()
         });
 
@@ -6029,7 +6029,7 @@ impl eframe::App for KuromameApp {
         // This provides visual feedback on Linux (X11/Wayland) and other platforms.
         let is_dragging = ctx.input(|i| !i.raw.hovered_files.is_empty());
         if is_dragging {
-            egui::Area::new(egui::Id::new("dnd_overlay"))
+            egui::Area::new(egui::Id::unique("dnd_overlay"))
                 .fixed_pos(egui::pos2(0.0, 0.0))
                 .order(egui::Order::Foreground)
                 .show(&ctx, |ui| {

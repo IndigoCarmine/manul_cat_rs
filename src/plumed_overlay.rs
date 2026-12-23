@@ -125,10 +125,8 @@ impl AdditionalRender for PlumedOverlayRender {
     }
 
     fn gpu_pipeline(&self) -> GpuPipeline {
-        // Triangles for the shafts and cones. The highlight spheres still come
-        // out as impostors in `Circles` style — a batch uploads its triangles
-        // and its impostors both — so nothing is lost by not asking for the
-        // impostor pipeline here.
+        // Triangles for the cones. The shafts and highlight spheres are
+        // impostors, which are drawn whatever this says.
         GpuPipeline::Triangles
     }
 
@@ -273,6 +271,7 @@ mod tests {
         );
 
         assert!(scene.entities.is_empty());
+        assert!(scene.cylinder_impostors.is_empty());
     }
 
     #[test]
@@ -292,7 +291,14 @@ mod tests {
             },
         );
 
-        assert_eq!(scene.entities.len(), 2);
+        // The shaft is a cylinder impostor, stopping where the head begins.
+        assert_eq!(scene.cylinder_impostors.len(), 1);
+        let shaft = &scene.cylinder_impostors[0];
+        assert!(shaft.start[1].abs() < 1e-5);
+        assert!((shaft.end[1] - (2.0 - HEAD_MAX_LEN)).abs() < 1e-5);
+
+        // The head is a mesh, and the only one.
+        assert_eq!(scene.entities.len(), 1);
         // The head sits at the tip, set back by half its own length.
         let head = scene.entities.last().unwrap();
         assert_eq!(head.mesh, cone);
