@@ -2,7 +2,7 @@
 name = "manul_cat_rs"
 version = "0.14.0"
 edition = "2024"
-rust-version = "1.92"
+rust-version = "1.95"
 description = "Manul - a cross-platform molecular viewer for GROMACS"
 authors = ["Yuhei Yamada (Indigo Carmine)"]
 repository = "https://github.com/IndigoCarmine/manul_cat_rs"
@@ -19,14 +19,14 @@ license = "AGPL-3.0-or-later"
 #   moleucle_3dview_rs = { path = "../moleucle_3dview_rs" }
 # and keep the version above in step with the local crate's, or Cargo falls back
 # to the git source without saying so.
-moleucle_3dview_rs = { git = "https://github.com/IndigoCarmine/moleucle_3dview_rs.git", rev = "63ae734b67c9e328e0223a81af1ab0c2da5140db", version = "0.13.0" }
+moleucle_3dview_rs = { git = "https://github.com/IndigoCarmine/moleucle_3dview_rs.git", rev = "036986f73d8cef830c09b46c7a175eacee63c0ed", version = "0.14.0" }
 
-eframe = "0.35.0"
-egui = "0.35.0"
-egui-wgpu = "0.35.0"
-rfd = "0.17.2"
+eframe = "0.37.0"
+egui = "0.37.0"
+egui-wgpu = "0.37.0"
+rfd = "0.18.0"
 anyhow = "1.0"
-lin_alg = "1.3.14"
+lin_alg = "1.4.3"
 material-icons = "0.3.0"
 image = "0.25"
 

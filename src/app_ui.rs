@@ -906,7 +906,6 @@ fn render_menu(app: &mut KuromameApp, ui: &mut egui::Ui) {
     ui.menu_button("Render", |ui| {
         let mut style = app.viewport.render_style();
         ui.selectable_value(&mut style, RenderStyle::BallStick, "Ball + Stick");
-        ui.selectable_value(&mut style, RenderStyle::BallOnly, "Ball only");
         ui.selectable_value(&mut style, RenderStyle::Wireframe, "Wireframe");
         ui.selectable_value(&mut style, RenderStyle::Circles, "Circles");
         app.set_render_style(style);
@@ -2424,7 +2423,6 @@ fn style_segment(app: &mut KuromameApp, ui: &mut egui::Ui) {
     let current = app.viewport.render_style();
     let options = [
         (RenderStyle::BallStick, "B+S"),
-        (RenderStyle::BallOnly, "Ball"),
         (RenderStyle::Wireframe, "Wire"),
         (RenderStyle::Circles, "Circ"),
     ];

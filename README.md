@@ -111,7 +111,7 @@ Movement speed scales with the size of the system.
 
 ### Viewing
 
-* **Render styles** — ball + stick, ball, wireframe and circles (fast sphere impostors,
+* **Render styles** — ball + stick, wireframe and circles (fast sphere impostors,
   the default; scales to millions of atoms). Switch them at the bottom of the view.
 * **Components** — named, show/hide-able groups of atoms. They start as one per
   residue name and can be split and merged from the command bar
